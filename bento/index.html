@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette plombier bento</title>
+<meta name="claude:search" content="Maquette de site vitrine pour un artisan plombier en style bento grid : une grille de tuiles arrondies de tailles variées (accueil, urgence, prestations, zone d'intervention animée, étapes, présentation, FAQ, demande de devis). Fond blanc cassé et bleu profond, tuiles qui apparaissent au défilement, et en tête un plateau 3D de neuf tuiles portant des objets de plombier qui ondulent ; cliquer une tuile affiche la prestation liée. Petites animations dans les tuiles (téléphone qui sonne, compteur, horaires ouvert ou fermé) et bouton de mode nuit. Cadre vide prêt pour les avis Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f2eb,#1b1613);--ink:light-dark(#1e2a3a,#f1ede6);--mut:light-dark(#6f6158,#b8a99c);
+--card:light-dark(#fffdf9,#221b17);--line:light-dark(#e8dece,#3a2f28);--sand:light-dark(#efe5d9,#2a221d);--blue:#1f3f6b;--blue2:light-dark(#e3ebf5,#1c2a3d);--cu:#c9773f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0 0 .4em;line-height:1.05;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(36px,4.6vw,56px)}h2{font-size:clamp(24px,2.4vw,32px)}h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 .8em}a{color:inherit}svg{display:block;max-width:100%}
+.mock{background:#ffe9a8;color:#3d2c00;text-align:center;font-size:14px;padding:6px 16px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in,main,footer{max-width:1240px;margin:0 auto;padding-left:max(16px,3vw);padding-right:max(16px,3vw)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.02em}.logo b{color:var(--acc)}.kpi .lab{padding-right:52px}
+nav{display:flex;gap:20px;font-weight:500}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+@media(max-width:860px){nav{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font:600 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.pri{background:var(--blue);color:#fff}.pri:hover{background:#17325a}
+.lite{background:#fff;color:#1f3f6b}.ghost{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);color:#fff}
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+
+main{padding-block:18px 40px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:14px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.2vw,30px);position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.t:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,63,107,.1)}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.h2{grid-row:span 2}
+.dark{background:var(--blue);border-color:var(--blue);color:#fff}.dark p{color:#d6e1ef}
+.sand{background:var(--sand)}.bl{background:var(--blue2);border-color:transparent}
+.lab{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:10px;display:block}.dark .lab{color:#b9cde6}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.w3,.w4{grid-column:span 2}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.w2,.w3,.w4{grid-column:auto}.h2{grid-row:auto}}
+
+.hero{display:flex;flex-direction:column;justify-content:space-between;min-height:430px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.art{padding:0;background:radial-gradient(120% 100% at 30% 15%,#f3e6d3,#c7aa86);min-height:430px}.art canvas{position:absolute;inset:0;width:100%!important;height:100%!important}.art.on svg{display:none}.art svg{width:100%;height:100%;object-fit:cover}
+.big{font-size:clamp(28px,2.6vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.05;display:block;color:var(--blue)}
+.dark .big{color:#fff}
+.kpi{display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.kpi svg{width:44px;height:44px}
+.svc svg{width:46px;height:46px;margin-bottom:14px}.svc p{color:var(--mut);font-size:15px;margin:0}
+.tlab{position:absolute;z-index:2;left:50%;bottom:18px;transform:translate(-50%,10px);opacity:0;background:#1f3f6b;color:#fff;font-weight:600;padding:9px 16px;border-radius:999px;transition:.3s;pointer-events:none;white-space:nowrap}.tlab.show{opacity:1;transform:translate(-50%,0)}
+.svc.hl{box-shadow:0 0 0 3px #3aa0ff,0 14px 30px rgba(31,63,107,.15);transform:translateY(-3px)}
+.svc.feat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}.svc.feat svg{width:64px;height:64px}
+
+.zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:600px){.zone{grid-template-columns:minmax(0,1fr)}}
+.towns{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:12px 0 0;list-style:none}
+.towns li{background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:30px;font-size:14px;transition:opacity .4s,transform .4s}
+.js .towns li.off{opacity:0;transform:scale(.7)}
+#km{color:var(--blue)}
+.pulse{fill:none;stroke:#1f3f6b;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.on .pulse{animation:ping 3.2s ease-out infinite}.on .p2{animation-delay:1.6s}
+@keyframes ping{0%{transform:scale(.07);opacity:.55}100%{transform:scale(1);opacity:0}}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.st{background:var(--bg);border-radius:18px;padding:14px}.st b{display:block;font-size:30px;line-height:1;color:var(--blue);margin-bottom:6px}.st span{font-size:14px;color:var(--mut)}
+.photo{min-height:220px;border-radius:18px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mut);font-weight:600;padding:18px;background:repeating-linear-gradient(45deg,var(--bg) 0 14px,var(--card) 14px 28px);margin-bottom:14px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}details p{color:var(--mut);margin:8px 0 0}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}
+#ok{display:none;background:var(--blue2);padding:12px;border-radius:14px}
+.hours{list-style:none;padding:0;margin:0;display:grid;gap:8px}.hours li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mut);font-size:14px;padding-block:20px 90px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media(max-width:700px){.fab{display:inline-flex}}
+
+.js .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .towns li.off{opacity:1!important;transform:none!important}.on .pulse{animation:none}.t{transition:none}.t:hover{transform:none}}
+
+html.nuit{color-scheme:dark;--bg:#0e1a2b;--ink:#eef2f8;--mut:#9fb0c8;--card:#15243a;--line:#24385a;--sand:#1b2c45;--blue2:#1a3050}
+html{--acc:#1f3f6b}html.nuit{--acc:#8fb8ec}
+.big,#km,.st b{color:var(--acc)}.dark .big{color:#fff}
+html.nuit .dark{background:#24508e;border-color:#24508e}
+html.nuit .art{background:radial-gradient(120% 100% at 30% 15%,#22375a,#0b1626)}
+html.nuit header{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+html.nuit .pri{background:#8fb8ec;color:#0e1a2b}
+.mode{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.hd{display:flex;gap:8px;align-items:center}
+.kpi .ic{position:absolute;right:20px;top:20px;width:46px;height:46px;color:var(--acc)}
+.in .ring{animation:ring 2.4s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}64%,72%,80%{transform:rotate(-14deg)}68%,76%,84%{transform:rotate(14deg)}}
+.chk path{stroke-dasharray:40;stroke-dashoffset:40}.in .chk path{animation:draw .8s .4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.in .hand{animation:spin 4s linear infinite;transform-origin:24px 24px}@keyframes spin{to{transform:rotate(360deg)}}
+.in .tag{animation:swing 2.6s ease-in-out infinite;transform-origin:30px 8px}@keyframes swing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.wave{position:relative;display:inline-block}.wave::before,.wave::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(255,255,255,.5);opacity:0}
+.in .wave::before,.in .wave::after{animation:wv 2s ease-out infinite}.in .wave::after{animation-delay:1s}
+@keyframes wv{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;animation:blink 1.4s infinite}
+.open{background:#dff3e4;color:#1d7a3a}.closed{background:#f6e3dc;color:#a8461f}
+html.nuit .open{background:#163d27;color:#7fd99c}html.nuit .closed{background:#3d2219;color:#f0a17f}
+@keyframes blink{50%{opacity:.3}}
+.hours li.today{color:var(--acc);font-weight:700}
+.st{position:relative;overflow:hidden}.st::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc);transition:width .7s ease}
+.in .st::after{width:100%}.in .st:nth-child(2)::after{transition-delay:.35s}.in .st:nth-child(3)::after{transition-delay:.7s}.in .st:nth-child(4)::after{transition-delay:1.05s}
+@media(prefers-reduced-motion:reduce){.in .ring,.in .hand,.in .tag,.badge::before,.in .wave::before,.in .wave::after{animation:none}.chk path{stroke-dashoffset:0}}
+.avh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.note{text-align:right}.note span:last-child{font-size:14px;color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}@media(max-width:700px){.slots{grid-template-columns:minmax(0,1fr)}}
+.slot{border:2px dashed var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+.stars{color:var(--line);letter-spacing:3px;font-size:18px}.in .stars{animation:st 2.4s ease-in-out infinite}@keyframes st{50%{color:#e9b949}}
+.ln{height:10px;border-radius:6px;background:var(--line)}.ln.s{width:60%}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);font-weight:600}.who i{width:30px;height:30px;border-radius:50%;background:var(--line)}
+.mut{color:var(--mut);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<div class="mock">Maquette : nom, coordonnées, villes et textes sont des exemples à remplacer.</div>
+<header><div class="in">
+  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3C12 11 8 15.5 8 21a9 9 0 0 0 18 0c0-5.5-4-10-9-18z" fill="#1f3f6b"/><path d="M13 22a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Lemoine <b>Plomberie</b></a>
+  <nav aria-label="Menu principal"><a href="#services">Prestations</a><a href="#zone">Zone</a><a href="#apropos">À propos</a><a href="#avis">Avis</a><a href="#faq">Questions</a><a href="#devis">Devis</a></nav>
+  <div class="hd"><button class="mode" id="mode" type="button" aria-pressed="false">Mode nuit</button><a class="btn pri" href="tel:0600000000">06 00 00 00 00</a></div>
+</div></header>
+
+<main id="top">
+<div class="bento">
+  <section class="t dark w2 h2 hero rv">
+    <div><span class="lab">Plombier à Évreux et alentours</span>
+    <h1>Fuite, panne, salle de bain : je m'en occupe.</h1>
+    <p>Décrivez votre besoin, envoyez une photo, recevez une réponse claire dans la journée. Le prix est annoncé avant les travaux.</p></div>
+    <div class="cta"><a class="btn lite" href="tel:0600000000">Appeler : 06 00 00 00 00</a><a class="btn ghost" href="#devis">Demander un devis</a></div>
+  </section>
+  <div class="t art w2 h2 rv" id="scene" role="img" aria-label="Plateau 3D de neuf tuiles portant chacune un objet de plombier, qui ondule et s'incline au défilement"><svg viewBox="0 0 560 460" role="img" aria-label="Illustration : lavabo, tuyaux en cuivre et chauffe-eau" aria-label="Illustration : lavabo, tuyauterie en cuivre et chauffe-eau vus en coupe">
+      <defs>
+        <linearGradient id="cuG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6a565"/><stop offset="1" stop-color="#c25e1c"/></linearGradient>
+        <linearGradient id="cuV" x1="0" x2="1"><stop offset="0" stop-color="#f6a565"/><stop offset="1" stop-color="#c25e1c"/></linearGradient>
+        <linearGradient id="tank" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd9ea"/></linearGradient>
+        <linearGradient id="sink" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7e0ef"/></linearGradient>
+        <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#eef3fb"/><stop offset=".5" stop-color="#9aa8bd"/><stop offset="1" stop-color="#dfe6f2"/></linearGradient>
+        <pattern id="tile" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#eadfd2"/><rect x="1" y="1" width="54" height="54" rx="2" fill="#f6efe6"/></pattern>
+      </defs>
+      <!-- mur carrelé -->
+      <rect x="0" y="0" width="560" height="460" fill="url(#tile)"/>
+      <!-- cloison ouverte (coupe) -->
+      <path d="M210 150 h330 v310 h-330z" fill="#e8dccd"/>
+      <path d="M210 150 h330 v14 h-330z" fill="#dccbb8"/>
+      <!-- sol -->
+      <rect x="0" y="432" width="560" height="28" fill="#dccbb8"/>
+
+      <!-- chauffe-eau -->
+      <g>
+        <ellipse cx="455" cy="430" rx="62" ry="8" fill="#061d55" opacity=".6"/>
+        <rect x="400" y="170" width="110" height="250" rx="40" fill="url(#tank)"/>
+        <rect x="400" y="170" width="18" height="250" rx="9" fill="#fff" opacity=".7"/>
+        <rect x="430" y="300" width="50" height="34" rx="6" fill="#0d1b2e"/>
+        <circle cx="445" cy="317" r="7" fill="#7f8fa8"/>
+        <rect x="458" y="312" width="16" height="4" rx="2" fill="#7fa3e8"/>
+        <rect x="458" y="320" width="10" height="4" rx="2" fill="#7fa3e8"/>
+        <text x="455" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" fill="#7a8aa5">200 L</text>
+      </g>
+
+      <!-- tuyau eau froide (sortie mur) -> chauffe-eau -->
+      <path d="M210 380 H330 Q345 380 345 365 V215 Q345 200 360 200 H400" fill="none" stroke="#9fb4da" stroke-width="16" stroke-linecap="round"/>
+      <path d="M210 380 H330 Q345 380 345 365 V215 Q345 200 360 200 H400" fill="none" stroke="#dbe5f6" stroke-width="6" stroke-linecap="round" transform="translate(-3,-3)" opacity=".7"/>
+      <!-- tuyaux cuivre eau chaude -->
+      <path d="M455 170 V130 Q455 110 435 110 H275 Q255 110 255 130 V250" fill="none" stroke="url(#cuG)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M455 170 V130 Q455 110 435 110 H275 Q255 110 255 130 V250" fill="none" stroke="#ffd0a8" stroke-width="4" stroke-linecap="round" transform="translate(-4,-4)" opacity=".75"/>
+      <!-- raccords -->
+      <rect x="440" y="140" width="30" height="16" rx="3" fill="#b45514"/>
+      <rect x="240" y="200" width="30" height="16" rx="3" fill="#b45514"/>
+      <rect x="320" y="372" width="18" height="16" rx="3" fill="#6f84ad"/>
+      <!-- vanne -->
+      <g transform="translate(300,110)">
+        <rect x="-16" y="-14" width="32" height="28" rx="4" fill="#c25e1c"/>
+        <rect x="-4" y="-34" width="8" height="22" fill="#7a3a0c"/>
+        <rect x="-26" y="-42" width="52" height="10" rx="5" fill="#7f8fa8"/>
+      </g>
+
+      <!-- lavabo -->
+      <g>
+        <ellipse cx="120" cy="432" rx="70" ry="8" fill="#061d55" opacity=".5"/>
+        <!-- colonne / siphon -->
+        <path d="M120 300 V350 Q120 378 148 378 H210" fill="none" stroke="url(#chrome)" stroke-width="18" stroke-linecap="round"/>
+        <path d="M30 250 H230 Q226 300 180 306 H70 Q34 300 30 250z" fill="url(#sink)"/>
+        <rect x="22" y="240" width="216" height="16" rx="6" fill="#fff"/>
+        <path d="M60 256 H200 Q196 286 168 290 H92 Q64 286 60 256z" fill="#c9d5ea"/>
+        <!-- robinet -->
+        <rect x="112" y="210" width="16" height="32" rx="4" fill="url(#chrome)"/>
+        <path d="M120 214 Q120 196 140 196 H160 V208 H142 Q134 208 134 216 V222" fill="none" stroke="url(#chrome)" stroke-width="10" stroke-linecap="round"/>
+        <rect x="98" y="202" width="44" height="8" rx="4" fill="#dfe6f2"/>
+        <!-- arrivée cuivre vers robinet -->
+        <path d="M255 250 V268 Q255 276 247 276 H232" fill="none" stroke="url(#cuG)" stroke-width="10" stroke-linecap="round"/>
+      </g>
+
+      <!-- goutte -->
+      <path d="M160 214 c-6 10-9 15-9 20a9 9 0 0 0 18 0c0-5-3-10-9-20z" fill="#9fd0f0"/>
+
+      <!-- clé à molette -->
+      <g transform="translate(300,300) rotate(-28)">
+        <rect x="-8" y="-8" width="150" height="20" rx="10" fill="#0d1b2e" opacity=".35" transform="translate(6,8)"/>
+        <rect x="0" y="-6" width="140" height="20" rx="10" fill="url(#chrome)"/>
+        <path d="M-6 -22 a26 26 0 1 0 0 52 h14 v-16 h-10 a10 10 0 0 1 0-20 h10 v-16z" fill="#c3cede"/>
+        <rect x="120" y="-2" width="12" height="12" rx="6" fill="#6f7f98"/>
+      </g>
+
+      <!-- étiquettes -->
+      <g font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="14" fill="#41506a">
+        <text x="340" y="96">Eau chaude</text>
+        <text x="220" y="410">Eau froide</text>
+      </g>
+    </svg></div>
+
+  <a class="t bl kpi rv" href="tel:0600000000" style="text-decoration:none"><span class="lab">Urgence fuite ou dégât des eaux</span><span class="big">7 j / 7</span><span>06 00 00 00 00</span><svg class="ic ring" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+  <div class="t kpi rv"><span class="lab">Devis</span><span class="big">Gratuit</span><span>sans engagement</span><svg class="ic chk" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"/><path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="t kpi rv"><span class="lab">Délai de réponse</span><span class="big"><span id="cnt">24</span> h</span><span>rappel dans la journée</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path class="hand" d="M24 24V10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></div>
+  <div class="t sand kpi rv"><span class="lab">Prix</span><span class="big">Annoncé</span><span>avant de commencer</span><svg class="ic" viewBox="0 0 60 60" aria-hidden="true"><g class="tag"><path d="M30 8 L30 18" stroke="currentColor" stroke-width="2"/><path d="M18 18h24l-2 30H20z" fill="currentColor" opacity=".9"/><circle cx="30" cy="25" r="3" fill="var(--sand)"/><text x="30" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sand)" font-family="Plus Jakarta Sans,sans-serif">€</text></g></svg></div>
+
+  <div class="t w4 rv" id="services" style="padding-bottom:6px;background:none;border:0;padding-inline:4px"><h2>Ce que je fais pour vous</h2></div>
+  <div id="svc" style="display:contents"></div>
+
+  <section class="t w2 sand rv" id="zone">
+    <div class="zone">
+      <div><span class="lab">Zone d'intervention</span><h2>Dans un rayon de <span id="km">30</span> km autour d'Évreux</h2>
+      <p style="color:var(--mut)">Déplacement sans frais supplémentaires dans ces communes.</p></div>
+      <svg id="radar" viewBox="0 0 300 300" role="img" aria-label="Rayon d'intervention de 30 km autour d'Évreux">
+        <circle class="pulse" cx="150" cy="150" r="140"/><circle class="pulse p2" cx="150" cy="150" r="140"/>
+        <circle id="z30" cx="150" cy="150" r="140" fill="rgba(31,63,107,.05)" stroke="rgba(31,63,107,.45)" stroke-dasharray="6 6"/>
+        <circle id="z15" cx="150" cy="150" r="90" fill="rgba(31,63,107,.07)" stroke="rgba(31,63,107,.35)" stroke-dasharray="4 6"/>
+        <circle id="z0" cx="150" cy="150" r="40" fill="rgba(31,63,107,.18)"/><circle cx="150" cy="150" r="9" fill="#1f3f6b"/>
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="var(--mut)"><text x="150" y="128" text-anchor="middle" font-weight="700" font-size="15" fill="var(--ink)">Évreux</text><text id="l15" x="150" y="54" text-anchor="middle">15 km</text><text id="l30" x="150" y="22" text-anchor="middle">30 km</text></g>
+      </svg>
+    </div>
+    <ul class="towns" id="towns"></ul>
+  </section>
+
+  <section class="t w2 rv" id="etapes"><span class="lab">Comment ça se passe</span><h2>Une intervention en quatre temps</h2><div class="steps" id="steps"></div></section>
+
+  <section class="t rv"><span class="lab">Horaires</span><span class="badge" id="badge">…</span><ul class="hours"><li data-d="1-5"><span>Lun. à ven.</span><b>8 h à 19 h</b></li><li data-d="6"><span>Samedi</span><b>9 h à 12 h</b></li><li><span>Urgences</span><b>7 j / 7</b></li></ul></section>
+  <section class="t dark rv"><span class="lab">Contact</span><span class="big wave" style="font-size:24px">06 00 00 00 00</span><p style="margin-top:8px">contact@exemple-plomberie.fr</p></section>
+
+  <section class="t w2 rv" id="apropos">
+    <div class="photo">Emplacement photo : l'artisan devant sa camionnette</div>
+    <h2>Un artisan, un interlocuteur</h2>
+    <p style="color:var(--mut)">Présentation à écrire avec lui : parcours, années d'expérience, diplômes et assurance décennale, à compléter.</p>
+  </section>
+
+  <section class="t w4 rv" id="avis"><div class="avh"><div><span class="lab">Avis clients</span><h2>Ce qu'en disent ses clients</h2></div><div class="note"><span class="big">… / 5</span><span>note Google, à relier</span></div></div>
+    <div class="slots"><div class="slot"><div class="stars" aria-hidden="true">★★★★★</div><div class="ln"></div><div class="ln s"></div><div class="who"><i></i><span>Emplacement avis n°1</span></div></div><div class="slot"><div class="stars" aria-hidden="true">★★★★★</div><div class="ln"></div><div class="ln s"></div><div class="who"><i></i><span>Emplacement avis n°2</span></div></div><div class="slot"><div class="stars" aria-hidden="true">★★★★★</div><div class="ln"></div><div class="ln s"></div><div class="who"><i></i><span>Emplacement avis n°3</span></div></div></div>
+    <p class="mut">Cadre prêt à recevoir ses vrais avis Google une fois sa fiche créée. Aucun avis n'est inventé ici.</p>
+  </section>
+  <section class="t w2 rv" id="faq"><span class="lab">Questions fréquentes</span><div id="q"></div></section>
+
+  <section class="t w2 bl rv" id="devis"><span class="lab">Réponse dans la journée</span><h2>Demandez votre devis gratuit</h2>
+    <form id="f">
+      <label>Nom<input id="nom" name="nom" autocomplete="name" required></label>
+      <label>Téléphone<input id="telf" name="telf" type="tel" autocomplete="tel" required></label>
+      <label>Commune<input id="ville" name="ville" autocomplete="address-level2"></label>
+      <label>Besoin<select id="type" name="type"><option>Dépannage / fuite</option><option>Débouchage</option><option>Chauffe-eau</option><option>Salle de bain / rénovation</option><option>Autre</option></select></label>
+      <label class="full">Votre demande<textarea id="msg" name="msg" placeholder="Ex. : fuite sous l'évier depuis ce matin, j'ai coupé l'eau."></textarea></label>
+      <button class="btn pri full" type="submit">Envoyer ma demande</button>
+      <div id="ok" class="full" role="status">Merci ! Dans le vrai site, la demande partira par email. Ici c'est une maquette, rien n'a été envoyé.</div>
+    </form>
+  </section>
+</div>
+</main>
+<footer><div><b>Lemoine Plomberie</b> · Entreprise individuelle, SIRET à compléter · Évreux (27)</div><div><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></div></footer>
+<a class="btn pri fab" href="tel:0600000000">Appeler</a>
+
+<script>
+{
+const ic={
+  drop:'<svg viewBox="0 0 52 52"><path d="M26 6C19 17 13 23 13 31a13 13 0 0 0 26 0c0-8-6-14-13-25z" fill="#1f3f6b"/><path d="M20 32a6 6 0 0 0 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  wc:'<svg viewBox="0 0 52 52"><rect x="10" y="8" width="20" height="14" rx="3" fill="#1f3f6b"/><path d="M8 24h36a16 14 0 0 1-16 14H24A16 14 0 0 1 8 24z" fill="#1f3f6b"/><rect x="18" y="38" width="14" height="8" fill="#152c4d"/><circle cx="40" cy="12" r="5" fill="#7f8fa8"/></svg>',
+  tank:'<svg viewBox="0 0 52 52"><rect x="14" y="4" width="24" height="42" rx="10" fill="#1f3f6b"/><rect x="20" y="26" width="12" height="8" rx="2" fill="#fff"/><circle cx="24" cy="30" r="2" fill="#7f8fa8"/></svg>',
+  bath:'<svg viewBox="0 0 52 52"><path d="M4 26h44v4a12 12 0 0 1-12 12H16A12 12 0 0 1 4 30z" fill="#1f3f6b"/><path d="M12 26V12a5 5 0 0 1 10 0" stroke="#1f3f6b" stroke-width="4" fill="none"/><rect x="12" y="42" width="4" height="6" fill="#152c4d"/><rect x="36" y="42" width="4" height="6" fill="#152c4d"/></svg>',
+  rad:'<svg viewBox="0 0 52 52"><g fill="#1f3f6b"><rect x="6" y="12" width="8" height="30" rx="3"/><rect x="17" y="12" width="8" height="30" rx="3"/><rect x="28" y="12" width="8" height="30" rx="3"/><rect x="39" y="12" width="8" height="30" rx="3"/></g><rect x="2" y="36" width="48" height="4" fill="#7f8fa8"/></svg>',
+  pipe:'<svg viewBox="0 0 52 52"><path d="M6 14h22a10 10 0 0 1 10 10v22" stroke="#1f3f6b" stroke-width="10" fill="none"/><rect x="16" y="8" width="8" height="12" fill="#1f3f6b"/><rect x="32" y="30" width="12" height="8" fill="#1f3f6b"/></svg>'
+};
+
+const svc=[
+  ['drop','Recherche et réparation de fuites','Robinet, tuyau, joint, chasse d\'eau qui coule : diagnostic et réparation sur place.',1],
+  ['wc','Débouchage','Évier, WC, douche, canalisations.'],
+  ['tank','Chauffe-eau','Dépannage, remplacement, installation.'],
+  ['bath','Salle de bain','Douche à l\'italienne, baignoire, meuble vasque, WC suspendu.',1],
+  ['rad','Chauffage','Radiateurs, purge, désembouage.'],
+  ['pipe','Installation neuve','Réseau d\'eau, raccordements, mise aux normes.']
+];
+document.getElementById('svc').innerHTML=svc.map(([i,t,d,f])=>f?`<article class="t svc w2 feat rv" data-k="${i}">${ic[i]}<div><h3>${t}</h3><p>${d}</p></div></article>`:`<article class="t svc rv" data-k="${i}">${ic[i]}<h3>${t}</h3><p>${d}</p></article>`).join('');
+const towns=['Évreux','Gravigny','Saint-Sébastien-de-Morsent','Guichainville','Arnières-sur-Iton','Le Vieil-Évreux','Normanville','Aulnay-sur-Iton','Pacy-sur-Eure','Conches-en-Ouche'];
+document.getElementById('towns').innerHTML=towns.map(t=>`<li>${t}</li>`).join('');
+document.getElementById('steps').innerHTML=[['Appel','vous décrivez le problème'],['Créneau','donné à l\'heure près'],['Devis','clair, avant de commencer'],['Travail','fait, testé, nettoyé']].map(([t,d],i)=>`<div class="st"><b>${i+1}</b><h3>${t}</h3><span>${d}</span></div>`).join('');
+document.getElementById('q').innerHTML=[['Le devis est-il gratuit ?','Oui, gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant toute intervention.'],['Intervenez-vous le week-end ?','Oui pour les urgences. Une éventuelle majoration est annoncée avant le déplacement.'],['Quels moyens de paiement ?','À compléter avec l\'artisan.'],['Que faire en attendant en cas de fuite ?','Coupez l\'arrivée d\'eau générale, coupez l\'électricité si l\'eau approche des prises, épongez au maximum.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const r=e.target.getBoundingClientRect();e.target.style.transitionDelay=Math.min(.3,(r.left/innerWidth)*.35)+'s';e.target.classList.add('in');seen.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>seen.observe(el));
+}
+const zone=document.getElementById('zone'),radar=document.getElementById('radar'),km=document.getElementById('km');
+const z=['z0','z15','z30','l15','l30'].map(i=>document.getElementById(i)),chips=[...document.querySelectorAll('#towns li')];
+const ease=x=>1-Math.pow(1-x,3);let q=false;
+const draw=()=>{q=false;const r=zone.getBoundingClientRect(),vh=innerHeight;const p=still?1:Math.min(1,Math.max(0,(vh*.95-r.top)/(vh*.7)));
+  z[0].setAttribute('r',40*ease(Math.min(1,p*2.2)));z[1].setAttribute('r',90*ease(Math.min(1,Math.max(0,p*1.6-.15))));z[2].setAttribute('r',140*ease(p));
+  z[3].style.opacity=p>.45?1:0;z[4].style.opacity=p>.85?1:0;km.textContent=Math.round(30*ease(p));
+  chips.forEach((c,i)=>c.classList.toggle('off',p<.15+i*(.8/chips.length)));radar.classList.toggle('on',p>=1)};
+if(!still){document.documentElement.classList.add('js');addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(draw)}},{passive:true});addEventListener('resize',draw)}
+draw();
+
+// mode nuit
+const mb=document.getElementById('mode');
+const setMode=n=>{document.documentElement.classList.toggle('nuit',n);mb.textContent=n?'Mode jour':'Mode nuit';mb.setAttribute('aria-pressed',n);try{localStorage.setItem('bento-nuit',n?'1':'0')}catch(e){}};
+let nv=false;try{nv=localStorage.getItem('bento-nuit')==='1'}catch(e){}setMode(nv);
+mb.addEventListener('click',()=>setMode(!document.documentElement.classList.contains('nuit')));
+// ouvert / fermé selon l'heure locale
+const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+const open=(d>=1&&d<=5&&h>=8&&h<19)||(d===6&&h>=9&&h<12);
+const bd=document.getElementById('badge');bd.textContent=open?'Ouvert maintenant':'Fermé · urgences 7 j / 7';bd.className='badge '+(open?'open':'closed');
+document.querySelectorAll('.hours li[data-d]').forEach(li=>{const [a,b]=li.dataset.d.split('-').map(Number);if(d>=a&&d<=(b||a))li.classList.add('today')});
+// compteur 0 → 24
+const cnt=document.getElementById('cnt');
+if(!still&&'IntersectionObserver' in window){cnt.textContent='0';new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);cnt.textContent=Math.round(24*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}).observe(cnt)}
+const f=document.getElementById('f');f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';f.reset()});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const box=document.getElementById('scene'),T=window.THREE;let gl=null;
+try{gl=document.createElement('canvas').getContext('webgl')}catch(e){}
+if(T&&gl&&box){
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputEncoding=T.sRGBEncoding;
+  box.appendChild(r.domElement);box.classList.add('on');
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);
+  sc.add(new T.HemisphereLight(0xfffaf3,0x8a7660,.25));
+  const sun=new T.DirectionalLight(0xffffff,1.2);sun.position.set(-4,10,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;
+  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sc.add(sun);
+  // reflets
+  const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#e4efff');gr.addColorStop(.5,'#fff');gr.addColorStop(1,'#c9b49a');x.fillStyle=gr;x.fillRect(0,0,256,128);x.fillStyle='#fff';x.fillRect(40,20,50,35);x.fillRect(170,25,40,45);
+  const et=new T.CanvasTexture(c);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;
+  const env=new T.PMREMGenerator(r).fromEquirectangular(et).texture;
+  const M=(col,m,ro,o={})=>new T.MeshStandardMaterial(Object.assign({color:col,metalness:m,roughness:ro,envMap:env,envMapIntensity:.18},o));
+  const blue=M(0x1f3f6b,.1,.45),lb=M(0x6a9be0,0,.5),off=M(0x2e5f9e,0,.5),sand=M(0xb8733a,0,.55);
+  const copper=M(0xd2814a,.7,.28,{envMapIntensity:1}),chrome=M(0xe6ebf1,.9,.1,{envMapIntensity:1.2}),white=M(0xffffff,0,.25),red=M(0xd94f2b,.1,.45),dark=M(0x1e2a3a,.2,.5);
+  const water=new T.MeshPhysicalMaterial({color:0x2a86d0,roughness:.02,metalness:.1,clearcoat:1,envMap:env,envMapIntensity:1.4,transparent:true,opacity:.92});
+  const add=(geo,mat,px,py,pz,par)=>{const m=new T.Mesh(geo,mat);m.position.set(px,py,pz);m.castShadow=m.receiveShadow=true;par.add(m);return m};
+  const board=new T.Group();sc.add(board);
+  // bloc arrondi façon tuile
+  const sh=new T.Shape(),s2=.7,rr=.22;
+  sh.moveTo(-s2+rr,-s2);sh.lineTo(s2-rr,-s2);sh.quadraticCurveTo(s2,-s2,s2,-s2+rr);sh.lineTo(s2,s2-rr);sh.quadraticCurveTo(s2,s2,s2-rr,s2);sh.lineTo(-s2+rr,s2);sh.quadraticCurveTo(-s2,s2,-s2,s2-rr);sh.lineTo(-s2,-s2+rr);sh.quadraticCurveTo(-s2,-s2,-s2+rr,-s2);
+  const tileGeo=new T.ExtrudeGeometry(sh,{depth:.32,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:4});tileGeo.rotateX(-Math.PI/2);
+  const G=()=>new T.Group();
+  const objs=[
+    ()=>{const g=G();add(new T.TorusGeometry(.34,.07,14,40),blue,0,.55,0,g);for(let i=0;i<3;i++)add(new T.BoxGeometry(.66,.07,.07),blue,0,.55,0,g).rotation.z=i*Math.PI/3;add(new T.CylinderGeometry(.06,.06,.35,12),chrome,0,.2,0,g);return g}, // vanne
+    ()=>{const g=G();add(new T.CylinderGeometry(.3,.3,.95,32),white,0,.62,0,g);add(new T.SphereGeometry(.3,32,16,0,Math.PI*2,0,Math.PI/2),white,0,1.1,0,g).scale.y=.35;add(new T.BoxGeometry(.2,.13,.03),dark,0,.7,.3,g);return g}, // chauffe-eau
+    ()=>{const g=G();const p=new T.CurvePath();p.add(new T.LineCurve3(new T.Vector3(-.4,.25,0),new T.Vector3(0,.25,0)));p.add(new T.QuadraticBezierCurve3(new T.Vector3(0,.25,0),new T.Vector3(.3,.25,0),new T.Vector3(.3,.55,0)));p.add(new T.LineCurve3(new T.Vector3(.3,.55,0),new T.Vector3(.3,.9,0)));add(new T.TubeGeometry(p,60,.1,16),copper,0,0,0,g);[[-.4,.25,0,1],[.3,.9,0,0]].forEach(([a,b,cc,h])=>{const m=add(new T.CylinderGeometry(.13,.13,.1,20),M(0xa55a26,.6,.3),a,b,cc,g);if(h)m.rotation.z=Math.PI/2});return g}, // coude cuivre
+    ()=>{const g=G();for(let i=0;i<5;i++)add(new T.BoxGeometry(.1,.7,.16),white,-.3+i*.15,.55,0,g);add(new T.BoxGeometry(.8,.06,.1),chrome,0,.25,0,g);return g}, // radiateur
+    ()=>{const g=G();const d=add(new T.SphereGeometry(.42,48,36),water,0,.75,0,g);const a=d.geometry.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i)/.42;if(y>0){const k=1-.65*Math.pow(y,1.5);a.setX(i,a.getX(i)*k);a.setZ(i,a.getZ(i)*k);a.setY(i,a.getY(i)*1.4)}}d.geometry.computeVertexNormals();return g}, // goutte
+    ()=>{const g=G();add(new T.BoxGeometry(.75,.38,.4),red,0,.35,0,g);add(new T.BoxGeometry(.77,.05,.42),M(0xa83a1f,.1,.5),0,.5,0,g);add(new T.TorusGeometry(.16,.03,8,20,Math.PI),dark,0,.55,0,g);return g}, // caisse à outils
+    ()=>{const g=G();add(new T.BoxGeometry(.85,.12,.08),chrome,0,.25,0,g);const h=add(new T.TorusGeometry(.17,.07,10,24,Math.PI*1.4),chrome,-.48,.25,0,g);h.rotation.z=.8;return g}, // clé
+    ()=>{const g=G();add(new T.CylinderGeometry(.08,.08,.7,14),chrome,-.15,.45,0,g);const p=new T.CurvePath();p.add(new T.QuadraticBezierCurve3(new T.Vector3(-.15,.8,0),new T.Vector3(-.15,.95,0),new T.Vector3(.1,.95,0)));p.add(new T.LineCurve3(new T.Vector3(.1,.95,0),new T.Vector3(.25,.85,0)));add(new T.TubeGeometry(p,30,.06,12),chrome,0,0,0,g);const st=add(new T.CylinderGeometry(.035,.035,.62,12),water,.26,.5,0,g);st.castShadow=false;g.userData.stream=st;return g}, // robinet
+    ()=>{const g=G();add(new T.CylinderGeometry(.04,.04,.8,10),chrome,-.25,.4,0,g);add(new T.CylinderGeometry(.2,.12,.08,24),chrome,-.05,.82,0,g).rotation.z=-.5;g.userData.drops=[0,1,2,3].map(i=>{const m=add(new T.SphereGeometry(.03,8,8),water,0,0,0,g);m.castShadow=false;return m});return g} // douche
+  ];
+  const mats=[off,blue,lb,sand,off,lb,blue,off,sand];
+  const KEYS=['pipe','tank','pipe','rad','drop','wc','wc','drop','bath'];
+  const NAMES={drop:'Recherche et réparation de fuites',wc:'Débouchage',tank:'Chauffe-eau',bath:'Salle de bain',rad:'Chauffage',pipe:'Installation neuve'};
+  const tiles=[];
+  for(let i=0;i<9;i++){const tg=G();const col=i%3-1,row=Math.floor(i/3)-1;tg.position.set(col*1.75,0,row*1.75);board.add(tg);
+    const tm=mats[i].clone();tm.emissive=new T.Color(0x3aa0ff);tm.emissiveIntensity=0;const tmesh=add(tileGeo,tm,0,0,0,tg);tmesh.userData.i=i;const o=objs[i]();o.position.y=.38;o.scale.setScalar(1.35);tg.add(o);tiles.push({tg,o,i,col,row,tm,tmesh,k:KEYS[i],jump:-9,glow:0})}
+  const ground=new T.Mesh(new T.PlaneGeometry(20,20),new T.ShadowMaterial({opacity:.22}));ground.rotation.x=-Math.PI/2;ground.position.y=-.6;ground.receiveShadow=true;board.add(ground);
+  const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<1.1?2*Math.atan(Math.tan(15*Math.PI/180)*1.1/cam.aspect)*180/Math.PI:30;cam.updateProjectionMatrix();if(still)frame(0)});ro.observe(box);
+  let tgt=0,cur=0,mx=0,my=0,cx=0,cy=0,vis=true,t0=null,hot=null,lastIt=0;
+  const lab=document.createElement('div');lab.className='tlab';box.appendChild(lab);
+  const ray=new T.Raycaster(),pv=new T.Vector2();
+  const pick=e=>{const b=box.getBoundingClientRect();pv.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(pv,cam);const h=ray.intersectObjects(tiles.map(t=>t.tmesh))[0];return h?tiles[h.object.userData.i]:null};
+  box.addEventListener('pointermove',e=>{box.style.cursor=pick(e)?'pointer':''});
+  let labT;
+  box.addEventListener('click',e=>{const t=pick(e);if(!t)return;t.jump=lastIt;hot=t.k;lab.textContent=NAMES[t.k];lab.classList.add('show');
+    document.querySelectorAll('.svc').forEach(c=>c.classList.toggle('hl',c.dataset.k===t.k));
+    clearTimeout(labT);labT=setTimeout(()=>{lab.classList.remove('show');hot=null;document.querySelectorAll('.svc.hl').forEach(c=>c.classList.remove('hl'))},2600);if(still)frame(0)});
+  document.getElementById('svc').addEventListener('pointerover',e=>{const c=e.target.closest('.svc');hot=c?c.dataset.k:null});
+  document.getElementById('svc').addEventListener('pointerleave',()=>{hot=null});
+  const onS=()=>{const rc=box.getBoundingClientRect();tgt=Math.min(1,Math.max(0,-rc.top/(rc.height+200)+.15))};addEventListener('scroll',onS,{passive:true});onS();
+  box.addEventListener('pointermove',e=>{const b=box.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5});box.addEventListener('pointerleave',()=>{mx=my=0});
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!still)requestAnimationFrame(loop)}).observe(box);
+  function frame(t){const nt=document.documentElement.classList.contains('nuit');sun.intensity=nt?.75:1.2;sun.color.setHex(nt?0xc8d8f5:0xffffff);if(t0===null)t0=t;const it=still?1e9:t-t0,s=t*.001;lastIt=it;
+    cur+=(tgt-cur)*.08;cx+=(mx-cx)*.07;cy+=(my-cy)*.07;
+    board.rotation.y=-.6+cur*.9+cx*.5;board.rotation.x=cy*.15;
+    cam.position.set(0,6.6-cur*1.3,8.5);cam.lookAt(0,.2,0);
+    tiles.forEach(({tg,o,i,col,row})=>{
+      const k=Math.min(1,Math.max(0,(it-i*90)/700)),e=1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);
+      const wave=still?0:Math.sin(s*1.8-(col+row)*.9)*.14;
+      const T2=it-tiles[i].jump,jy=T2>=0&&T2<700?Math.sin(T2/700*Math.PI)*.9:0;
+      const g2=hot===tiles[i].k?1:0;tiles[i].glow+=(g2-tiles[i].glow)*.12;tiles[i].tm.emissiveIntensity=tiles[i].glow*.45;
+      tg.position.y=(1-e)*-4+wave+jy+tiles[i].glow*.35;tg.visible=k>0;
+      o.rotation.y=still?.4:s*.5+i;
+      if(o.userData.stream)o.userData.stream.scale.y=.85+Math.sin(s*20)*.08;
+      if(o.userData.drops)o.userData.drops.forEach((d,j)=>{const q=(s*1.2+j/4)%1;d.position.set(.0+Math.sin(j*2)*.08,.78-q*.6,Math.cos(j*2)*.06);d.visible=!still});
+    });
+    r.render(sc,cam)}
+  function loop(t){if(!vis)return;frame(t);requestAnimationFrame(loop)}
+  if(still)frame(0);else requestAnimationFrame(loop);
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
