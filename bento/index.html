@@ -91,6 +91,7 @@ html.nuit header{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 html.nuit .pri{background:#8fb8ec;color:#0e1a2b}
 .mode{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .hd{display:flex;gap:8px;align-items:center}
+@media(max-width:600px){.hd .btn.pri{display:none}.mode{min-height:40px;padding:6px 12px;font-size:13px;white-space:nowrap}.logo{font-size:19px}}
 .kpi .ic{position:absolute;right:20px;top:20px;width:46px;height:46px;color:var(--acc)}
 .in .ring{animation:ring 2.4s ease-in-out infinite;transform-origin:50% 60%}
 @keyframes ring{0%,60%,100%{transform:rotate(0)}64%,72%,80%{transform:rotate(-14deg)}68%,76%,84%{transform:rotate(14deg)}}
